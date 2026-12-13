@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-23x</title>
+<meta name="description" content="C-23x · petit jeu 3D : pilote un droïde sur la passerelle d'un destroyer stellaire et récupère les données.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="load">Chargement du droïde…</div>
+<section class="pn" id="acts" aria-label="Actions">
+  <h2>Contrôle</h2>
+  <h3>Déplacement</h3>
+  <button id="bFly" aria-pressed="false">Voler <kbd>Espace</kbd></button>
+  <button id="bAuto" aria-pressed="false" style="display:none">Autonome</button>
+  <h3>Systèmes</h3>
+  <button id="bScan" aria-pressed="false"><span>Antenne</span> <kbd>A</kbd></button>
+  <button id="bMis" aria-pressed="false"><span>Se connecter</span> <kbd>E</kbd></button>
+  <p class="hint">ZQSD ou flèches : avancer, tourner, reculer<br>Maj : caméra derrière lui · Molette : distance</p>
+  <p class="hint" id="credit"></p>
+  <p class="hint">Décor : Star Destroyer Bridge · KLGaming (Sketchfab), CC BY 4.0</p>
+</section>
+
+<section class="pn" id="goals" aria-label="Objectif" style="display:none"><h2>Objectif</h2><ul id="goalList"></ul><p class="gmore">Toutes les missions : Holomap <kbd>E</kbd></p></section>
+<div id="tuto" hidden><small><span>Didacticiel</span><span id="tuN"></span></small><p id="tuT"></p><i><b id="tuB"></b></i></div>
+<section id="holomap" aria-label="Holomap" hidden>
+  <header><b>Holomap</b></header>
+  <div class="hm-files"><div class="hm-miss"><h4>Missions</h4><ul id="hmMiss"></ul></div><div class="hm-fwrap"><h4>Fichiers</h4><canvas id="hmFiles"></canvas><div class="hm-slots" id="hmSlots"></div><div class="hm-empty" id="hmEmpty">Aucun fichier<br>copie les fichiers vaisseaux au terminal Avant du pont</div></div></div>
+  <div class="hm-droid"><canvas id="hmDroid"></canvas><div class="hm-id"><b>C-23X</b><span id="hmState">Au repos</span><span id="hmAlt"></span></div></div>
+  <div class="hm-map"><canvas id="hmMap"></canvas></div>
+</section>
+<div id="reach">Terminal à portée · <b>E</b> pour se connecter</div><div id="hint"></div>
+<div hidden><span id="state"></span><b id="mA"></b><b id="mJ"></b><b id="mE"></b><em id="vA"></em><em id="vJ"></em><em id="vE"></em><svg><circle id="ringArc"/></svg><span id="ringV"></span></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
